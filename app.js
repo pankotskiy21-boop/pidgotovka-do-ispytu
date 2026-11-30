@@ -748,18 +748,19 @@
     var pct = stats.scorePct;
     return ''
       + '<aside class="gauge" aria-label="Загальний результат">'
-      + '<p class="kicker">Набрано</p>'
-      + '<div class="gauge-pct">' + pct + "%</div>"
-      + '<p class="gauge-note">правильних із пройдених</p>'
-      + '<div class="vscale">'
-      + '<div class="vscale-ticks" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>'
-      + '<div class="vscale-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Відсоток правильних відповідей" style="--p:' + pct + '%">'
-      + '<div class="vscale-fill"></div>'
+      + '<div class="ring" style="--p:' + pct + '">'
+      + '<svg viewBox="0 0 120 120" aria-hidden="true">'
+      + '<circle class="ring-track" cx="60" cy="60" r="46"></circle>'
+      + (pct ? '<circle class="ring-value" cx="60" cy="60" r="46"></circle>' : "")
+      + "</svg>"
+      + '<div class="ring-label">'
+      + '<strong>' + pct + "%</strong>"
+      + "<span>правильно</span>"
       + "</div></div>"
       + '<dl class="gauge-stats">'
-      + "<div><dt>Пройдено</dt><dd>" + stats.answered + " із " + stats.total + "</dd></div>"
-      + "<div><dt>Правильно</dt><dd>" + stats.correct + "</dd></div>"
-      + "<div><dt>Неправильно</dt><dd>" + (stats.answered - stats.correct) + "</dd></div>"
+      + "<div><dt>Пройдено</dt><dd>" + stats.answered + "<small>із " + stats.total + "</small></dd></div>"
+      + "<div><dt>Вірно</dt><dd>" + stats.correct + "</dd></div>"
+      + "<div><dt>Помилки</dt><dd>" + (stats.answered - stats.correct) + "</dd></div>"
       + "</dl>"
       + '<p class="online-title">Зараз на сайті</p>'
       + '<ul class="online-list" id="online-list"><li class="meta">Перевіряю…</li></ul>'
