@@ -91,6 +91,15 @@ def init_db():
                 )
                 """
             )
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS progress (
+                    user_id TEXT PRIMARY KEY,
+                    data TEXT NOT NULL,
+                    updated TEXT NOT NULL
+                )
+                """
+            )
             cur.execute("SELECT COUNT(*) FROM users")
             count = cur.fetchone()[0]
         conn.commit()
@@ -173,6 +182,54 @@ def update_password(user_id, salt_b64, hash_b64):
             user["salt"] = salt_b64
             user["hash"] = hash_b64
     write_users(users)
+
+
+def progress_path(user_id):
+    if not re.fullmatch(r"[A-Za-z0-9]+", user_id or ""):
+        return None
+    return os.path.join(DATA, "progress-" + user_id + ".json")
+
+
+def load_progress(user_id):
+    if database_url():
+        with connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT data FROM progress WHERE user_id = %s", (user_id,))
+                row = cur.fetchone()
+        if not row:
+            return None
+        try:
+            return json.loads(row[0])
+        except json.JSONDecodeError:
+            return None
+    path = progress_path(user_id)
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def save_progress(user_id, data):
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    if database_url():
+        with connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO progress (user_id, data, updated)
+                    VALUES (%s, %s, %s)
+                    ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data, updated = EXCLUDED.updated
+                    """,
+                    (user_id, raw, datetime.now(timezone.utc).isoformat()),
+                )
+            conn.commit()
+        return
+    path = progress_path(user_id)
+    if not path:
+        return
+    os.makedirs(DATA, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(raw)
 
 
 def find_email(email):
@@ -317,6 +374,13 @@ class App(BaseHTTPRequestHandler):
                 return
             self.send_json(200, public_user(user))
             return
+        if path == "/api/progress":
+            if not user:
+                self.send_json(401, {"error": "Потрібен вхід."})
+                return
+            saved = load_progress(user["id"])
+            self.send_json(200, saved if isinstance(saved, dict) else {})
+            return
         if path == "/api/online":
             if not user:
                 self.send_json(401, {"error": "Потрібен вхід."})
@@ -343,12 +407,29 @@ class App(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = unquote(self.path.split("?", 1)[0])
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if path == "/api/progress" and length > 2000000:
+            self.send_json(413, {"error": "Прогрес завеликий."})
+            return
         body = self.read_json()
         if path == "/api/register":
             self.register(body)
             return
         if path == "/api/login":
             self.login(body)
+            return
+        if path == "/api/progress":
+            user = self.current_user()
+            if not user:
+                self.send_json(401, {"error": "Потрібен вхід."})
+                return
+            if not isinstance(body, dict) or body.get("v") != 1:
+                self.send_json(400, {"error": "Невірний прогрес."})
+                return
+            body["history"] = body.get("history") if isinstance(body.get("history"), dict) else {}
+            body["blockResults"] = body.get("blockResults") if isinstance(body.get("blockResults"), dict) else {}
+            save_progress(user["id"], body)
+            self.send_json(200, {"ok": True})
             return
         if path == "/api/logout":
             token = cookie_token(self.headers.get("Cookie"))

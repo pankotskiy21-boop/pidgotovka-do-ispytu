@@ -374,6 +374,14 @@
     }
   }
 
+  function hasProgress(data) {
+    if (!data || data.v !== 1) return false;
+    if (data.run) return true;
+    if (data.blockResults && Object.keys(data.blockResults).length) return true;
+    if (data.history && Object.keys(data.history).length) return true;
+    return false;
+  }
+
   function save() {
     if (!persist) return;
     try {
@@ -382,6 +390,57 @@
     } catch (e) {
       storageOk = false;
     }
+    scheduleCloudSave();
+  }
+
+  var cloudTimer = null;
+
+  function scheduleCloudSave() {
+    if (!window.EXAM_USER) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(pushProgress, 400);
+  }
+
+  function pushProgress() {
+    if (!window.EXAM_USER || !persist) return;
+    fetch("/api/progress", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state),
+      keepalive: true
+    }).catch(function () {});
+  }
+
+  function pullProgress(done) {
+    fetch("/api/progress", { credentials: "same-origin" }).then(function (response) {
+      if (!response.ok) return null;
+      return response.json();
+    }).then(function (remote) {
+      var local = load();
+      function weight(data) {
+        if (!hasProgress(data)) return 0;
+        var history = data.history ? Object.keys(data.history).length : 0;
+        var blocks = data.blockResults ? Object.keys(data.blockResults).length : 0;
+        return history * 10 + blocks;
+      }
+      if (hasProgress(remote) && weight(remote) >= weight(local)) {
+        state = remote;
+        state.history = state.history || {};
+        state.blockResults = state.blockResults || {};
+        state.run = state.run || null;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      } else if (hasProgress(local)) {
+        state = local;
+        pushProgress();
+      } else {
+        state = fresh();
+      }
+      done();
+    }).catch(function () {
+      state = load();
+      done();
+    });
   }
 
   function loadPrefs() {
@@ -708,7 +767,7 @@
         + '<button class="btn small" type="button" data-action="logout">Вийти</button>';
     }
     var foot = window.EXAM_USER
-      ? "Прогрес цього облікового запису зберігається в браузері."
+      ? "Прогрес цього облікового запису зберігається на сайті."
       : "Прогрес зберігається в цьому браузері на ноутбуці.";
     return ''
       + '<div class="wrap' + (gauge ? " with-gauge" : "") + '">'
@@ -1352,7 +1411,18 @@
     setupPreview(preview);
     return;
   }
-  state = load();
-  sanitizeRun();
-  render();
+  if (window.EXAM_USER) {
+    app.textContent = "Завантажую прогрес…";
+    pullProgress(function () {
+      sanitizeRun();
+      render();
+    });
+  } else {
+    state = load();
+    sanitizeRun();
+    render();
+  }
+  window.addEventListener("pagehide", function () {
+    if (window.EXAM_USER && persist) pushProgress();
+  });
 })();
