@@ -91,23 +91,27 @@ def init_db():
             cur.execute("SELECT COUNT(*) FROM users")
             count = cur.fetchone()[0]
         conn.commit()
-    if count == 0 and os.path.exists(USERS_PATH):
+    users = []
+    if count == 0 and os.environ.get("SEED_USERS_JSON"):
+        doc = json.loads(os.environ["SEED_USERS_JSON"])
+        users = doc.get("users") if isinstance(doc, dict) else doc
+    elif count == 0 and os.path.exists(USERS_PATH):
         with open(USERS_PATH, "r", encoding="utf-8") as handle:
             doc = json.load(handle)
         users = doc.get("users") or []
-        if users:
-            with connect() as conn:
-                with conn.cursor() as cur:
-                    for user in users:
-                        cur.execute(
-                            """
-                            INSERT INTO users (id, name, email, salt, hash, created)
-                            VALUES (%s, %s, %s, %s, %s, %s)
-                            ON CONFLICT (email) DO NOTHING
-                            """,
-                            (user["id"], user["name"], user["email"], user["salt"], user["hash"], user.get("created") or ""),
-                        )
-                conn.commit()
+    if users:
+        with connect() as conn:
+            with conn.cursor() as cur:
+                for user in users:
+                    cur.execute(
+                        """
+                        INSERT INTO users (id, name, email, salt, hash, created)
+                        VALUES (%s, %s, %s, %s, %s, %s)
+                        ON CONFLICT (email) DO NOTHING
+                        """,
+                        (user["id"], user["name"], user["email"], user["salt"], user["hash"], user.get("created") or ""),
+                    )
+            conn.commit()
 
 
 def read_users():
