@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Скидання пароля</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><span class="sq"></span><div>Підготовка до іспиту<small>Лише для власника сайту</small></div></div>
+    </header>
+    <p class="kicker">Обліковий запис</p>
+    <h1>Новий пароль</h1>
+    <p class="lead">Старий пароль прочитати не можна. Тут ти задаєш людині новий, і вона входить уже ним.</p>
+    <form class="card" id="form">
+      <label class="field">
+        <span>Пароль власника</span>
+        <input name="ownerPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="field">
+        <span>Email людини</span>
+        <input name="email" type="email" autocomplete="off" required>
+      </label>
+      <label class="field">
+        <span>Новий пароль</span>
+        <input name="password" type="text" autocomplete="off" required minlength="6">
+      </label>
+      <p class="form-error" id="error" hidden></p>
+      <p class="meta" id="ok" hidden></p>
+      <div class="actions">
+        <button class="btn primary" type="submit">Задати новий пароль</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    var form = document.getElementById("form");
+    var error = document.getElementById("error");
+    var ok = document.getElementById("ok");
+    form.onsubmit = function (event) {
+      event.preventDefault();
+      error.hidden = true;
+      ok.hidden = true;
+      fetch("/api/admin/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ownerPassword: form.ownerPassword.value,
+          email: form.email.value.trim(),
+          password: form.password.value
+        })
+      }).then(function (r) {
+        return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+      }).then(function (result) {
+        if (!result.ok) {
+          error.hidden = false;
+          error.textContent = result.data.error || "Не вийшло.";
+          return;
+        }
+        ok.hidden = false;
+        ok.textContent = "Готово. " + result.data.name + " тепер входить з новим паролем.";
+        form.password.value = "";
+      }).catch(function () {
+        error.hidden = false;
+        error.textContent = "Немає зв'язку з сайтом.";
+      });
+    };
+  </script>
+</body>
+</html>

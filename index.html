@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Підготовка до іспиту</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d2e24'/%3E%3Cpath d='M4 8.2 6.4 10.6 12 5' fill='none' stroke='%23fffaf6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script>
+    try {
+      if (localStorage.getItem("exam-prep-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    function loadScript(src) {
+      return new Promise(function (ok, bad) {
+        var script = document.createElement("script");
+        script.src = src;
+        script.onload = ok;
+        script.onerror = bad;
+        document.body.appendChild(script);
+      });
+    }
+    if (location.protocol === "file:") {
+      document.getElementById("app").innerHTML = '<div class="wrap"><h1>Відкрий сайт</h1><p class="lead">Тести тепер на сайті. Двічі клацни файл Відкрити в цій папці. Після реєстрації та входу відкриються питання.</p></div>';
+    } else {
+      fetch("/api/me", { credentials: "same-origin" }).then(function (response) {
+        if (!response.ok) { location.replace("/login"); return null; }
+        return response.json();
+      }).then(function (user) {
+        if (!user) return;
+        window.EXAM_USER = user;
+        return loadScript("/questions.js").then(function () { return loadScript("/app.js?v=5"); });
+      }).catch(function () {
+        location.replace("/login");
+      });
+    }
+  </script>
+</body>
+</html>

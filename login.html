@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вхід — Підготовка до іспиту</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d2e24'/%3E%3Cpath d='M4 8.2 6.4 10.6 12 5' fill='none' stroke='%23fffaf6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><span class="sq"></span><div>Підготовка до іспиту<small>Стоматологія, SZU Братислава</small></div></div>
+    </header>
+    <p class="kicker">Обліковий запис</p>
+    <h1 id="title">Вхід</h1>
+    <p class="lead">Тести відкриваються після реєстрації та входу. У кожного свій прогрес.</p>
+    <div class="tabs" role="tablist">
+      <button class="btn" type="button" id="tab-login" aria-pressed="true">Увійти</button>
+      <button class="btn" type="button" id="tab-register" aria-pressed="false">Реєстрація</button>
+    </div>
+    <form class="card" id="form">
+      <label class="field" id="name-field" hidden>
+        <span>Ім'я</span>
+        <input name="name" autocomplete="name" maxlength="60">
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input name="password" type="password" autocomplete="current-password" required minlength="6">
+      </label>
+      <label class="field" id="again-field" hidden>
+        <span>Пароль ще раз</span>
+        <input name="again" type="password" autocomplete="new-password" minlength="6">
+      </label>
+      <p class="form-error" id="error" hidden></p>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="submit">Увійти</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    var mode = "login";
+    var form = document.getElementById("form");
+    var error = document.getElementById("error");
+    var nameField = document.getElementById("name-field");
+    var againField = document.getElementById("again-field");
+
+    function showError(text) {
+      error.hidden = !text;
+      error.textContent = text || "";
+    }
+
+    function setMode(next) {
+      mode = next;
+      var register = next === "register";
+      document.getElementById("title").textContent = register ? "Реєстрація" : "Вхід";
+      document.getElementById("submit").textContent = register ? "Створити обліковий запис" : "Увійти";
+      document.getElementById("tab-login").setAttribute("aria-pressed", register ? "false" : "true");
+      document.getElementById("tab-register").setAttribute("aria-pressed", register ? "true" : "false");
+      nameField.hidden = !register;
+      againField.hidden = !register;
+      form.password.setAttribute("autocomplete", register ? "new-password" : "current-password");
+      showError("");
+    }
+
+    document.getElementById("tab-login").onclick = function () { setMode("login"); };
+    document.getElementById("tab-register").onclick = function () { setMode("register"); };
+
+    fetch("/api/me").then(function (r) {
+      if (r.ok) location.replace("/");
+    }).catch(function () {});
+
+    form.onsubmit = function (event) {
+      event.preventDefault();
+      showError("");
+      var email = form.email.value.trim();
+      var password = form.password.value;
+      if (mode === "register") {
+        if (form.name.value.trim().length < 2) { showError("Вкажи ім'я."); return; }
+        if (password !== form.again.value) { showError("Паролі не збігаються."); return; }
+      }
+      var url = mode === "register" ? "/api/register" : "/api/login";
+      var body = { email: email, password: password };
+      if (mode === "register") body.name = form.name.value.trim();
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+      }).then(function (result) {
+        if (!result.ok) { showError(result.data.error || "Не вийшло."); return; }
+        location.replace("/");
+      }).catch(function () {
+        showError("Немає зв'язку з сайтом.");
+      });
+    };
+  </script>
+</body>
+</html>

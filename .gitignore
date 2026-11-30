@@ -1,0 +1,4 @@
+cloudflared.exe
+data/
+__pycache__/
+*.pyc
