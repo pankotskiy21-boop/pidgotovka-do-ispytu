@@ -454,13 +454,14 @@
   function beginRun(spec) {
     var ids = unique(spec.ids);
     if (!ids.length) return;
-    var shuffle = spec.kind === "mistakes" && shuffleOn;
+    var shuffle = spec.kind === "mistakes" ? shuffleOn : !!spec.shuffle;
     state.run = {
       kind: spec.kind,
       blockId: spec.blockId || null,
       label: spec.label,
       drillIds: ids.slice(),
-      queue: spec.kind === "block" ? ids.slice() : orderIds(ids, shuffle),
+      queue: shuffle ? orderIds(ids, true) : (spec.kind === "block" ? ids.slice() : orderIds(ids, false)),
+      shuffled: !!spec.shuffle,
       index: 0,
       phase: "quiz",
       locked: false,
@@ -481,22 +482,26 @@
     return true;
   }
 
-  function startBlock(blockId, forceNew, exam) {
+  function startBlock(blockId, forceNew, exam, shuffle) {
     var block = blockById(blockId);
     if (!block) return;
-    var same = state.run && state.run.kind === "block" && state.run.blockId === blockId && !!state.run.exam === !!exam;
+    var same = state.run && state.run.kind === "block" && state.run.blockId === blockId && !!state.run.exam === !!exam && !!state.run.shuffled === !!shuffle;
     if (same && !forceNew) {
       screen = "auto";
       render();
       return;
     }
     if (!confirmInterrupt()) return;
+    var label = block.title;
+    if (exam) label += " · іспит";
+    if (shuffle) label += " · перемішано";
     beginRun({
       kind: "block",
       blockId: block.id,
-      label: exam ? block.title + " · іспит" : block.title,
+      label: label,
       ids: block.questions.map(function (q) { return q.id; }),
-      exam: !!exam
+      exam: !!exam,
+      shuffle: !!shuffle
     });
   }
 
@@ -907,6 +912,7 @@
       html += '<button class="btn primary" type="button" data-action="start-block" data-id="' + esc(block.id) + '">Тренування</button>';
       html += '<button class="btn" type="button" data-action="start-block" data-exam="1" data-id="' + esc(block.id) + '">Іспит</button>';
     }
+    html += '<button class="btn" type="button" data-action="shuffle-block" data-id="' + esc(block.id) + '">Перемішати</button>';
     if (open.length) {
       html += '<button class="btn" type="button" data-action="practice-block" data-id="' + esc(block.id) + '">Помилки (' + open.length + ")</button>";
     }
@@ -1206,6 +1212,7 @@
     else if (action === "reset") resetProgress();
     else if (action === "start-block") startBlock(id, false, node.getAttribute("data-exam") === "1");
     else if (action === "restart-block") startBlock(id, true, node.getAttribute("data-exam") === "1");
+    else if (action === "shuffle-block") startBlock(id, true, false, true);
     else if (action === "practice-block") {
       var block = blockById(id);
       if (block) startMistakes(blockOpenIds(block), block.id, block.title + " · помилки");
