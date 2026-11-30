@@ -713,7 +713,30 @@
       + "<div><dt>Пройдено</dt><dd>" + stats.answered + " із " + stats.total + "</dd></div>"
       + "<div><dt>Правильно</dt><dd>" + stats.correct + "</dd></div>"
       + "<div><dt>Неправильно</dt><dd>" + (stats.answered - stats.correct) + "</dd></div>"
-      + "</dl></aside>";
+      + "</dl>"
+      + '<p class="online-title">Зараз на сайті</p>'
+      + '<ul class="online-list" id="online-list"><li class="meta">Перевіряю…</li></ul>'
+      + "</aside>";
+  }
+
+  function refreshOnline() {
+    var list = document.getElementById("online-list");
+    if (!list || !window.EXAM_USER) return;
+    fetch("/api/online", { credentials: "same-origin" }).then(function (response) {
+      if (!response.ok) return null;
+      return response.json();
+    }).then(function (data) {
+      var box = document.getElementById("online-list");
+      if (!box || !data) return;
+      var names = data.names || [];
+      if (!names.length) {
+        box.innerHTML = '<li class="meta">Поки нікого</li>';
+        return;
+      }
+      box.innerHTML = names.map(function (name) {
+        return "<li>" + esc(name) + "</li>";
+      }).join("");
+    }).catch(function () {});
   }
 
   function renderHome() {
@@ -1101,6 +1124,11 @@
     else if (state.run && state.run.phase === "results") renderResults();
     else if (state.run && state.run.phase === "quiz") renderQuiz();
     else renderHome();
+    refreshOnline();
+  }
+
+  if (window.EXAM_USER && !window.__onlineTimer) {
+    window.__onlineTimer = setInterval(refreshOnline, 20000);
   }
 
   function onClick(event) {

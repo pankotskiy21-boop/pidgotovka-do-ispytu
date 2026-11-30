@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import threading
+import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
@@ -39,7 +40,9 @@ TYPES = {
 }
 
 sessions = {}
+presence = {}
 sessions_lock = threading.Lock()
+ONLINE_SECONDS = 70
 
 
 def pbkdf2(password, salt, algo):
@@ -195,6 +198,24 @@ def drop_sessions(user_id):
         dead = [token for token, uid in sessions.items() if uid == user_id]
         for token in dead:
             sessions.pop(token, None)
+        presence.pop(user_id, None)
+
+
+def touch_presence(user):
+    if not user:
+        return
+    with sessions_lock:
+        presence[user["id"]] = (user["name"], time.time())
+
+
+def online_names():
+    now = time.time()
+    with sessions_lock:
+        stale = [uid for uid, (_, seen) in presence.items() if now - seen > ONLINE_SECONDS]
+        for uid in stale:
+            presence.pop(uid, None)
+        names = [name for _, (name, seen) in presence.items() if now - seen <= ONLINE_SECONDS]
+    return sorted(set(names), key=lambda item: item.lower())
 
 
 def session_user(token):
@@ -296,6 +317,13 @@ class App(BaseHTTPRequestHandler):
                 return
             self.send_json(200, public_user(user))
             return
+        if path == "/api/online":
+            if not user:
+                self.send_json(401, {"error": "Потрібен вхід."})
+                return
+            touch_presence(user)
+            self.send_json(200, {"names": online_names()})
+            return
         if path in PUBLIC:
             if user and path in ("/login", "/login.html"):
                 self.redirect("/")
@@ -325,7 +353,9 @@ class App(BaseHTTPRequestHandler):
         if path == "/api/logout":
             token = cookie_token(self.headers.get("Cookie"))
             with sessions_lock:
-                sessions.pop(token, None)
+                user_id = sessions.pop(token, None)
+                if user_id:
+                    presence.pop(user_id, None)
             self.send_json(200, {"ok": True}, self.cookie_header("", clear=True))
             return
         if path == "/api/admin/reset":
