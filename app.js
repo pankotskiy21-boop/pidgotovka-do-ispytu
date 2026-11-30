@@ -326,6 +326,24 @@
     return { id: "law", title: "Закони і право", questions: lawQuestions() };
   }
 
+  function septemberQuestions() {
+    if (demo || previewQuestions) return [];
+    var list = questions();
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var num = parseInt(String(list[i].id).replace(/\D/g, ""), 10);
+      if (num >= 1 && num <= 138) out.push(list[i]);
+    }
+    out.sort(function (a, b) {
+      return parseInt(String(a.id).replace(/\D/g, ""), 10) - parseInt(String(b.id).replace(/\D/g, ""), 10);
+    });
+    return out;
+  }
+
+  function septemberBlock() {
+    return { id: "september", title: "Питання від вересня 2026", questions: septemberQuestions() };
+  }
+
   function byId(id) {
     var list = questions();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -334,6 +352,7 @@
 
   function blockById(id) {
     if (id === "law") return lawBlock();
+    if (id === "september") return septemberBlock();
     var list = blocks();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
@@ -704,7 +723,7 @@
   }
 
   function goHome() {
-    if (state.run && state.run.blockId === "law") homeTab = "law";
+    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september")) homeTab = state.run.blockId;
     if (state.run && state.run.phase === "results") {
       state.run = null;
       save();
@@ -714,7 +733,7 @@
   }
 
   function leave() {
-    if (state.run && state.run.blockId === "law") homeTab = "law";
+    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september")) homeTab = state.run.blockId;
     screen = "home";
     render();
   }
@@ -878,6 +897,7 @@
 
     html += tabsHtml();
     if (homeTab === "law") html += lawHome();
+    else if (homeTab === "september") html += septemberHome();
     else {
       html += mistakeHomeCard(ever, open);
       html += "<h2>Блоки</h2>";
@@ -893,6 +913,7 @@
       + '<div class="tabs" role="tablist">'
       + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="blocks" aria-pressed="' + (homeTab === "blocks" ? "true" : "false") + '">Усі блоки</button>'
       + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="law" aria-pressed="' + (homeTab === "law" ? "true" : "false") + '">Закони і право</button>'
+      + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="september" aria-pressed="' + (homeTab === "september" ? "true" : "false") + '">Питання від вересня 2026</button>'
       + "</div>";
   }
 
@@ -902,6 +923,18 @@
     html += "<p class=\"lead\">Тут зібрані всі питання про закони, ліцензії, реєстрацію, згоду пацієнта і страхові правила. Вони й далі є у загальних блоках.</p>";
     if (!block.questions.length) {
       html += '<div class="card"><p>Питань із права поки немає.</p></div>';
+      return html;
+    }
+    html += blockCard(block);
+    return html;
+  }
+
+  function septemberHome() {
+    var block = septemberBlock();
+    var html = "<h2>Питання від вересня 2026</h2>";
+    html += "<p class=\"lead\">Це перші " + block.questions.length + " питань, які були зібрані зі скрінів на початку. Вони й далі є у загальних блоках.</p>";
+    if (!block.questions.length) {
+      html += '<div class="card"><p>Цих питань поки немає.</p></div>';
       return html;
     }
     html += blockCard(block);
@@ -946,7 +979,7 @@
     var last = block.questions[block.questions.length - 1];
     var html = '<article class="card">';
     html += '<div class="card-head"><h3>' + esc(block.title) + "</h3><span class=\"meta\">" + block.questions.length + " питань</span></div>";
-    if (block.id === "law") {
+    if (block.id === "law" || block.id === "september") {
       html += '<p class="meta">Ті самі питання, що у блоках. У загальному відсотку вони рахуються один раз.</p>';
     } else {
       html += '<p class="meta">№ ' + first.n + "–" + last.n + "</p>";
@@ -1284,7 +1317,7 @@
       screen = "mistakes";
       render();
     } else if (action === "tab") {
-      homeTab = node.getAttribute("data-tab") === "law" ? "law" : "blocks";
+      homeTab = node.getAttribute("data-tab") === "law" || node.getAttribute("data-tab") === "september" ? node.getAttribute("data-tab") : "blocks";
       screen = "home";
       render();
     } else if (action === "filter") {
