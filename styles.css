@@ -481,6 +481,18 @@ html[data-theme="dark"] .opt.wrong .letter { color: #2a1210; }
 
 .opt.dim { opacity: 0.48; }
 
+.opt.chosen {
+  border-color: var(--brick);
+  background: rgba(125, 46, 36, 0.08);
+  box-shadow: inset 4px 0 0 var(--brick);
+}
+
+.opt:disabled,
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .opt.locked { cursor: default; }
 
 .feedback {

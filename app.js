@@ -465,7 +465,9 @@
       phase: "quiz",
       locked: false,
       picked: null,
-      answers: {}
+      answers: {},
+      exam: !!spec.exam,
+      historyApplied: false
     };
     screen = "auto";
     save();
@@ -479,10 +481,10 @@
     return true;
   }
 
-  function startBlock(blockId, forceNew) {
+  function startBlock(blockId, forceNew, exam) {
     var block = blockById(blockId);
     if (!block) return;
-    var same = state.run && state.run.kind === "block" && state.run.blockId === blockId;
+    var same = state.run && state.run.kind === "block" && state.run.blockId === blockId && !!state.run.exam === !!exam;
     if (same && !forceNew) {
       screen = "auto";
       render();
@@ -492,8 +494,9 @@
     beginRun({
       kind: "block",
       blockId: block.id,
-      label: block.title,
-      ids: block.questions.map(function (q) { return q.id; })
+      label: exam ? block.title + " · іспит" : block.title,
+      ids: block.questions.map(function (q) { return q.id; }),
+      exam: !!exam
     });
   }
 
@@ -512,6 +515,12 @@
     if (!run || run.phase !== "quiz" || run.locked) return;
     var q = byId(run.queue[run.index]);
     if (!q || index < 0 || index >= q.options.length) return;
+    if (run.exam) {
+      run.picked = index;
+      save();
+      render();
+      return;
+    }
     var applied = applyAnswer(state.history, q.id, index, q.answer);
     state.history = applied.history;
     run.locked = true;
@@ -521,8 +530,23 @@
     render();
   }
 
+  function commitExamHistory(run) {
+    if (!run.exam || run.historyApplied) return;
+    var ids = Object.keys(run.answers);
+    for (var i = 0; i < ids.length; i++) {
+      var q = byId(ids[i]);
+      var answer = run.answers[ids[i]];
+      if (!q || !answer) continue;
+      var applied = applyAnswer(state.history, q.id, answer.selected, q.answer);
+      state.history = applied.history;
+      answer.correct = applied.correct;
+    }
+    run.historyApplied = true;
+  }
+
   function finishRun() {
     var run = state.run;
+    commitExamHistory(run);
     run.phase = "results";
     run.locked = false;
     if (run.kind === "block") {
@@ -542,6 +566,24 @@
 
   function nextQuestion() {
     var run = state.run;
+    if (run && run.exam && run.phase === "quiz") {
+      if (run.picked == null) return;
+      var current = byId(run.queue[run.index]);
+      if (current) {
+        run.answers[current.id] = { selected: run.picked, correct: run.picked === current.answer };
+      }
+      if (run.index + 1 >= run.queue.length) {
+        finishRun();
+        return;
+      }
+      run.index += 1;
+      run.picked = null;
+      run.locked = false;
+      save();
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
     if (!run || !run.locked) return;
     if (run.index + 1 >= run.queue.length) {
       finishRun();
@@ -856,12 +898,14 @@
     if (open.length) html += '<p class="meta">Ще повторити: ' + open.length + ".</p>";
     html += '<div class="actions">';
     if (active) {
-      html += '<button class="btn primary" type="button" data-action="start-block" data-id="' + esc(block.id) + '">' + (state.run.phase === "results" ? "До результату" : "Продовжити") + "</button>";
+      html += '<button class="btn primary" type="button" data-action="start-block" data-id="' + esc(block.id) + (state.run.exam ? '" data-exam="1"' : '"') + '>' + (state.run.phase === "results" ? "До результату" : "Продовжити") + "</button>";
       html += '<button class="btn" type="button" data-action="restart-block" data-id="' + esc(block.id) + '">Спочатку</button>';
     } else if (result) {
       html += '<button class="btn primary" type="button" data-action="restart-block" data-id="' + esc(block.id) + '">Пройти знову</button>';
+      html += '<button class="btn" type="button" data-action="restart-block" data-exam="1" data-id="' + esc(block.id) + '">Іспит</button>';
     } else {
-      html += '<button class="btn primary" type="button" data-action="start-block" data-id="' + esc(block.id) + '">Почати</button>';
+      html += '<button class="btn primary" type="button" data-action="start-block" data-id="' + esc(block.id) + '">Тренування</button>';
+      html += '<button class="btn" type="button" data-action="start-block" data-exam="1" data-id="' + esc(block.id) + '">Іспит</button>';
     }
     if (open.length) {
       html += '<button class="btn" type="button" data-action="practice-block" data-id="' + esc(block.id) + '">Помилки (' + open.length + ")</button>";
@@ -880,7 +924,7 @@
       return;
     }
     document.title = run.label + " · " + (run.index + 1) + "/" + run.queue.length;
-    var done = run.index + (run.locked ? 1 : 0);
+    var done = run.exam ? Object.keys(run.answers).length : run.index + (run.locked ? 1 : 0);
     var place = run.queue.length ? Math.round((done / run.queue.length) * 100) : 0;
     var html = '<div class="q-progress"><div><div class="kicker">' + esc(run.label) + "</div>";
     html += "<strong>Питання " + (run.index + 1) + " з " + run.queue.length + "</strong>";
@@ -892,7 +936,12 @@
     html += '<div class="options" role="group" aria-label="Варіанти відповіді">';
     for (var i = 0; i < q.options.length; i++) html += optionButton(q, i, run);
     html += "</div>";
-    if (run.locked) {
+    if (run.exam) {
+      html += '<div class="feedback">';
+      html += '<div class="verdict">Іспит · без підказки</div>';
+      html += '<button class="btn primary" type="button" data-action="next"' + (run.picked == null ? " disabled" : "") + ">" + (run.index + 1 >= run.queue.length ? "Завершити" : "Далі") + "</button></div>";
+      html += '<p class="hint">Правильну відповідь побачиш після всього блоку. Клавіші 1–' + Math.min(q.options.length, 9) + ", далі — Enter.</p>";
+    } else if (run.locked) {
       var ok = run.picked === q.answer;
       html += '<div class="feedback"><div class="verdict ' + (ok ? "ok" : "bad") + '">' + (ok ? "Правильно" : "Неправильно") + "</div>";
       html += '<button class="btn primary" type="button" data-action="next">' + (run.index + 1 >= run.queue.length ? "До результату" : "Далі") + "</button></div>";
@@ -922,7 +971,12 @@
   function optionButton(q, index, run) {
     var cls = "opt";
     var flag = "";
-    if (run.locked) {
+    if (run.exam && run.phase === "quiz") {
+      if (index === run.picked) {
+        cls += " chosen";
+        flag = "Ваш вибір";
+      }
+    } else if (run.locked) {
       cls += " locked";
       var isAnswer = index === q.answer;
       var isPicked = index === run.picked;
@@ -958,7 +1012,7 @@
     var missed = wrongIds(run);
     var again = openFrom(run.drillIds || run.queue);
     var html = '<p class="kicker">' + esc(run.label) + "</p>";
-    html += run.kind === "block" ? "<h1>Блок завершено</h1>" : "<h1>Повторення завершено</h1>";
+    html += run.exam ? "<h1>Іспит завершено</h1>" : (run.kind === "block" ? "<h1>Блок завершено</h1>" : "<h1>Повторення завершено</h1>");
     var runPct = total ? Math.round((correct / total) * 100) : 0;
     html += '<div class="score">' + runPct + '% <span>' + correct + " правильних з " + total + "</span></div>";
     html += '<p class="lead">' + (missed.length ? ("Неправильних у цьому проходженні: " + missed.length + ".") : "Без помилок у цьому проходженні.") + "</p>";
@@ -1150,8 +1204,8 @@
     else if (action === "demo") enterDemo();
     else if (action === "exit-demo") exitDemo();
     else if (action === "reset") resetProgress();
-    else if (action === "start-block") startBlock(id, false);
-    else if (action === "restart-block") startBlock(id, true);
+    else if (action === "start-block") startBlock(id, false, node.getAttribute("data-exam") === "1");
+    else if (action === "restart-block") startBlock(id, true, node.getAttribute("data-exam") === "1");
     else if (action === "practice-block") {
       var block = blockById(id);
       if (block) startMistakes(blockOpenIds(block), block.id, block.title + " · помилки");
@@ -1185,7 +1239,7 @@
       return;
     }
     if (event.key === "Enter") {
-      if (state.run.locked) {
+      if (state.run.locked || (state.run.exam && state.run.picked != null)) {
         event.preventDefault();
         nextQuestion();
       }
