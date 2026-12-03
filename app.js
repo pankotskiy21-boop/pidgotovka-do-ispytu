@@ -4,7 +4,7 @@
   var KEY = "exam-prep-v1" + (window.EXAM_USER && window.EXAM_USER.id ? "-" + window.EXAM_USER.id : "");
   var THEME_KEY = "exam-prep-theme";
   var SHUFFLE_KEY = "exam-prep-shuffle";
-  var LETTERS = ["А", "Б", "В", "Г", "Д", "Е", "Є", "Ж", "З", "И"];
+  var LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   var CYR = { "А": 0, "Б": 1, "В": 2, "Г": 3, "Д": 4, "Е": 5, "Є": 6, "Ж": 7, "З": 8, "И": 9 };
 
   var DEMO_QUESTIONS = [
@@ -369,7 +369,9 @@
   }
 
   function stripLeadingLetter(text, mark) {
-    var pattern = new RegExp("^\\s*" + mark.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[\\.\\)\\:]\\s+", "i");
+    var cyr = ["А", "Б", "В", "Г", "Д", "Е", "Є", "Ж", "З", "И"][LETTERS.indexOf(mark)] || "";
+    var marks = cyr ? mark + cyr : mark;
+    var pattern = new RegExp("^\\s*[" + marks.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "]\\s*[\\.\\)\\:]\\s+", "i");
     return String(text).replace(pattern, "");
   }
 
