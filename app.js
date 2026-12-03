@@ -344,6 +344,28 @@
     return { id: "september", title: "Питання від вересня 2026", questions: septemberQuestions() };
   }
 
+  function legislativnaQuestions() {
+    if (demo || previewQuestions) return [];
+    var order = [
+      "q001", "q002", "q003", "q004", "q005", "q006", "q007", "q008",
+      "q397", "q398", "q399", "q400", "q401", "q402",
+      "q142", "q359", "q360", "q143", "q203", "q146", "q201", "q403", "q144",
+      "q145", "q372", "q366", "q214", "q369", "q215", "q218"
+    ];
+    var map = {};
+    var list = questions();
+    for (var i = 0; i < list.length; i++) map[list[i].id] = list[i];
+    var out = [];
+    for (var j = 0; j < order.length; j++) {
+      if (map[order[j]]) out.push(map[order[j]]);
+    }
+    return out;
+  }
+
+  function legislativnaBlock() {
+    return { id: "legislativa", title: "Legislatíva od septembra 2026", questions: legislativnaQuestions() };
+  }
+
   function byId(id) {
     var list = questions();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -353,6 +375,7 @@
   function blockById(id) {
     if (id === "law") return lawBlock();
     if (id === "september") return septemberBlock();
+    if (id === "legislativa") return legislativnaBlock();
     var list = blocks();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
@@ -725,7 +748,7 @@
   }
 
   function goHome() {
-    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september")) homeTab = state.run.blockId;
+    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september" || state.run.blockId === "legislativa")) homeTab = state.run.blockId;
     if (state.run && state.run.phase === "results") {
       state.run = null;
       save();
@@ -735,7 +758,7 @@
   }
 
   function leave() {
-    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september")) homeTab = state.run.blockId;
+    if (state.run && (state.run.blockId === "law" || state.run.blockId === "september" || state.run.blockId === "legislativa")) homeTab = state.run.blockId;
     screen = "home";
     render();
   }
@@ -900,6 +923,7 @@
     html += tabsHtml();
     if (homeTab === "law") html += lawHome();
     else if (homeTab === "september") html += septemberHome();
+    else if (homeTab === "legislativa") html += legislativnaHome();
     else {
       html += mistakeHomeCard(ever, open);
       html += "<h2>Блоки</h2>";
@@ -916,6 +940,7 @@
       + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="blocks" aria-pressed="' + (homeTab === "blocks" ? "true" : "false") + '">Усі блоки</button>'
       + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="law" aria-pressed="' + (homeTab === "law" ? "true" : "false") + '">Закони і право</button>'
       + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="september" aria-pressed="' + (homeTab === "september" ? "true" : "false") + '">Питання від вересня 2026</button>'
+      + '<button class="btn" type="button" role="tab" data-action="tab" data-tab="legislativa" aria-pressed="' + (homeTab === "legislativa" ? "true" : "false") + '">Legislatíva od septembra 2026</button>'
       + "</div>";
   }
 
@@ -937,6 +962,18 @@
     html += "<p class=\"lead\">Це перші " + block.questions.length + " питань, які були зібрані зі скрінів на початку. Вони й далі є у загальних блоках.</p>";
     if (!block.questions.length) {
       html += '<div class="card"><p>Цих питань поки немає.</p></div>';
+      return html;
+    }
+    html += blockCard(block);
+    return html;
+  }
+
+  function legislativnaHome() {
+    var block = legislativnaBlock();
+    var html = "<h2>Legislatíva od septembra 2026</h2>";
+    html += "<p class=\"lead\">Tu sú otázky z legislatívy z prvých 138 otázok a z dokumentu SZU, 26 otázok s odpoveďami. V ostatných blokoch ostávajú tiež.</p>";
+    if (!block.questions.length) {
+      html += '<div class="card"><p>Týchto otázok zatiaľ nie je.</p></div>';
       return html;
     }
     html += blockCard(block);
@@ -981,7 +1018,7 @@
     var last = block.questions[block.questions.length - 1];
     var html = '<article class="card">';
     html += '<div class="card-head"><h3>' + esc(block.title) + "</h3><span class=\"meta\">" + block.questions.length + " питань</span></div>";
-    if (block.id === "law" || block.id === "september") {
+    if (block.id === "law" || block.id === "september" || block.id === "legislativa") {
       html += '<p class="meta">Ті самі питання, що у блоках. У загальному відсотку вони рахуються один раз.</p>';
     } else {
       html += '<p class="meta">№ ' + first.n + "–" + last.n + "</p>";
@@ -1319,7 +1356,8 @@
       screen = "mistakes";
       render();
     } else if (action === "tab") {
-      homeTab = node.getAttribute("data-tab") === "law" || node.getAttribute("data-tab") === "september" ? node.getAttribute("data-tab") : "blocks";
+      var tab = node.getAttribute("data-tab");
+      homeTab = tab === "law" || tab === "september" || tab === "legislativa" ? tab : "blocks";
       screen = "home";
       render();
     } else if (action === "filter") {

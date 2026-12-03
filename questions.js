@@ -4319,8 +4319,8 @@ window.EXAM_DATA = {
                                           "vyhláška MZ SR č. 366/2005 Z. z. o kritériách a spôsobe hodnotenia sústavného vzdelávania zdravotníckych pracovníkov",
                                           "vyhláška MZ SR č. 31/2006 Z. z. o výške úhrady zdravotníckeho pracovníka za ďalšie vzdelávanie"
                                       ],
-                          "answer":  2,
-                          "explain":  "Кредити безперервної освіти регулює указ 366/2005."
+                          "answer":  1,
+                          "explain":  "Обов’язок безперервної освіти і кількість кредитів встановлює постанова уряду № 296/2010 Z. z."
                       },
                       {
                           "id":  "q361",
@@ -4753,6 +4753,90 @@ window.EXAM_DATA = {
                                       ],
                           "answer":  1,
                           "explain":  "У non-Arcon артикуляторі суглобова голівка на верхньому плечі, а ямка на нижньому."
+                      },
+                      {
+                          "id":  "q397",
+                          "text":  "Na základe verejného zdravotného poistenia sa podľa § 2 ods. 1 zákona č. 577/2004 Z. z. plne uhrádzajú preventívne prehliadky, a to:",
+                          "options":  [
+                                          "jedna preventívna kolonoskopia poistenca nad 60 rokov raz za desať rokov",
+                                          "osem preventívnych prehliadok poistenca do jedného roku veku u pediatra, najmenej tri do troch mesiacov",
+                                          "jedna preventívna prehliadka poistenca od 18 rokov veku raz za rok u zubného lekára",
+                                          "jedna preventívna prehliadka poistenca od troch do 18 rokov raz za rok u pediatra"
+                                      ],
+                          "answer":  2,
+                          "explain":  "За § 2 ods. 1 písm. f) zákona č. 577/2004 Z. z. повністю оплачується одна профілактична перевірка у стоматолога раз на рік від 18 років."
+                      },
+                      {
+                          "id":  "q398",
+                          "text":  "Pri odmietnutí návrhu na uzatvorenie dohody o poskytovaní zdravotnej starostlivosti:",
+                          "options":  [
+                                          "má právnická osoba právo podať sťažnosť Ministerstvu zdravotníctva SR",
+                                          "nie je dotknuté právo osoby na poskytnutie akútnej starostlivosti",
+                                          "príslušným orgánom na preverenie je Úrad pre dohľad nad zdravotnou starostlivosťou",
+                                          "nie je dotknuté právo osoby na poskytnutie neodkladnej starostlivosti"
+                                      ],
+                          "answer":  3,
+                          "explain":  "Відмова укласти договір не зачіпає права на невідкладну медичну допомогу (zákon č. 576/2004 Z. z.)."
+                      },
+                      {
+                          "id":  "q399",
+                          "text":  "Zdravotníckym pracovníkom podľa § 27 zákona č. 578/2004 Z. z. je:",
+                          "options":  [
+                                          "každý zamestnanec v univerzitnej nemocnici",
+                                          "pomocný pracovník v zdravotníctve",
+                                          "zamestnanec poskytovateľa vykonávajúci administratívne činnosti",
+                                          "profesionálny vojak vykonávajúci príslušné zdravotnícke povolanie vo vojenskom zdravotníctve a spĺňajúci zákonné požiadavky"
+                                      ],
+                          "answer":  3,
+                          "explain":  "За § 27 ods. 3 zákona č. 578/2004 Z. z. медпрацівником є й професійний військовий, який виконує медпрофесію у військовому охороні здоров’я."
+                      },
+                      {
+                          "id":  "q400",
+                          "text":  "Dispenzarizácia podľa § 2 ods. 8 zákona č. 576/2004 Z. z. je:",
+                          "options":  [
+                                          "aktívne a systematické sledovanie zdravotného stavu osoby, u ktorej je predpoklad zhoršovania zdravotného stavu, jej vyšetrenie a liečba",
+                                          "zisťovanie a hodnotenie zdravotného stavu osoby s cieľom určiť chorobu",
+                                          "vedomé ovplyvnenie zdravotného stavu osoby s cieľom navrátiť jej zdravie",
+                                          "výchova a vzdelávanie s cieľom ochrany, zachovania alebo navrátenia zdravia osoby"
+                                      ],
+                          "answer":  0,
+                          "explain":  "Це дослівне визначення диспансеризації в § 2 ods. 8 zákona č. 576/2004 Z. z."
+                      },
+                      {
+                          "id":  "q401",
+                          "text":  "Ak poskytovateľ zdravotnej starostlivosti nemá uzatvorenú zmluvu s príslušnou zdravotnou poisťovňou poistenca, ktorému sa poskytla neodkladná zdravotná starostlivosť:",
+                          "options":  [
+                                          "má nárok na úhradu za poskytnutú neodkladnú zdravotnú starostlivosť vo výške ceny obvyklej v mieste a čase jej poskytnutia",
+                                          "splatnosť úhrady je 15 dní od doručenia účtovného dokladu",
+                                          "musí po poskytnutí starostlivosti uzatvoriť zmluvu s poisťovňou",
+                                          "neodkladnosť potvrdzuje poskytovateľ na formulári S1"
+                                      ],
+                          "answer":  0,
+                          "explain":  "Без договору надавач має право на оплату невідкладної допомоги в розмірі звичайної ціни в місці і часі її надання."
+                      },
+                      {
+                          "id":  "q402",
+                          "text":  "Urgentná zdravotná starostlivosť podľa § 2 ods. 27 zákona č. 576/2004 Z. z. je zdravotná starostlivosť:",
+                          "options":  [
+                                          "nepresahujúca 24 hodín poskytovaná osobe pri náhlej zmene zdravotného stavu, ktorá bezprostredne ohrozuje život alebo základné životné funkcie",
+                                          "poskytovaná osobe s nevyliečiteľnou a progredujúcou chorobou na zmiernenie utrpenia",
+                                          "poskytovaná spravidla po akútnej alebo neodkladnej starostlivosti na obnovu funkcií",
+                                          "poskytovaná pri náhlej zmene zdravotného stavu, ktorá bezprostredne neohrozuje život"
+                                      ],
+                          "answer":  0,
+                          "explain":  "Це визначення невідкладної допомоги в § 2 ods. 27 zákona č. 576/2004 Z. z.: не довше 24 годин при раптовій зміні стану, що загрожує життю."
+                      },
+                      {
+                          "id":  "q403",
+                          "text":  "Aké zdravotnícke povolania sú v systéme poskytovania zdravotnej starostlivosti?",
+                          "options":  [
+                                          "neúplný zoznam",
+                                          "lekár, zubný lekár, farmaceut, sestra, pôrodná asistentka, fyzioterapeut, verejný zdravotník, zdravotnícky laborant, nutričný terapeut, dentálna hygienička, rádiologický technik, zdravotnícky záchranár, zubný technik, technik pre zdravotné pomôcky, optometrista, farmaceutický laborant, masér, ortopedický technik, očný optik, praktická sestra, zubný asistent, sanitár, logopéd, psychológ, liečebný pedagóg, fyzik a laboratórny diagnostik",
+                                          "neúplný zoznam",
+                                          "neúplný zoznam"
+                                      ],
+                          "answer":  1,
+                          "explain":  "Найповніший перелік медичних професій наведено в § 27 zákona č. 578/2004 Z. z."
                       }
                   ]
 };
