@@ -35,7 +35,7 @@
       }).then(function (user) {
         if (!user) return;
         window.EXAM_USER = user;
-        return loadScript("/questions.js?v=13").then(function () { return loadScript("/app.js?v=13"); });
+        return loadScript("/questions.js?v=14").then(function () { return loadScript("/app.js?v=14"); });
       }).catch(function () {
         location.replace("/login");
       });

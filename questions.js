@@ -4837,6 +4837,174 @@ window.EXAM_DATA = {
                                       ],
                           "answer":  1,
                           "explain":  "Найповніший перелік медичних професій наведено в § 27 zákona č. 578/2004 Z. z."
+                      },
+                      {
+                          "id":  "q404",
+                          "text":  "Pre výkon zdravotníckeho povolania podľa zákona č. 578/2004 Z. z. o poskytovateľoch zdravotnej starostlivosti, zdravotníckych pracovníkoch, stavovských organizáciách v zdravotníctve a o zmene a doplnení niektorých zákonov platí, že:",
+                          "options":  [
+                                          "zákonom stanovenými podmienkami sú spôsobilosť na právne úkony v celom rozsahu, zdravotná spôsobilosť, odborná spôsobilosť, bezúhonnosť podľa tohto zákona alebo podľa osobitného predpisu a registrácia",
+                                          "podmienky pre výkon zdravotníckeho povolania stanovené týmto zákonom nemusia byť splnené po celý čas výkonu zdravotníckeho povolania",
+                                          "pre možnosť poskytovania zdravotnej starostlivosti je potrebná výlučne len registrácia zdravotníckeho pracovníka v komore",
+                                          "sa preukazujú zásadne len čestným vyhlásením"
+                                      ],
+                          "answer":  0,
+                          "explain":  "Закон 578/2004 вимагає повну дієздатність, стан здоров’я, фахову здатність, бездоганність і реєстрацію. Ці умови мають бути виконані весь час виконання професії."
+                      },
+                      {
+                          "id":  "q405",
+                          "text":  "Etický kódex zdravotníckeho pracovníka, ktorý tvorí prílohu č. 4 zákona č. 578/2004 Z. z. o poskytovateľoch zdravotnej starostlivosti, zdravotníckych pracovníkoch, stavovských organizáciách v zdravotníctve a o zmene a doplnení niektorých zákonov netvorí časť:",
+                          "options":  [
+                                          "„Zdravotnícky pracovník a výkon jeho povolania“",
+                                          "„Všeobecné povinnosti zdravotníckeho pracovníka“",
+                                          "„Zdravotnícky pracovník a pacient“",
+                                          "„Lekár, zubný lekár, zdravotná sestra a ostatní pracovníci v zdravotníctve“"
+                                      ],
+                          "answer":  3,
+                          "explain":  "У додатку 4 є частини про загальні обов’язки, про виконання професії і про пацієнта. Заголовка з формулюванням «zdravotná sestra» у кодексі немає."
+                      },
+                      {
+                          "id":  "q406",
+                          "text":  "Výhrada svedomia zdravotníckeho pracovníka, ktorý má zdravotnú starostlivosť poskytovať, sa v podmienkach Slovenskej republiky podľa § 12 ods. 11 zákona č. 576/2004 Z. z. o zdravotnej starostlivosti, službách súvisiacich s poskytovaním zdravotnej starostlivosti a o zmene a doplnení niektorých zákonov vzťahuje na:",
+                          "options":  [
+                                          "eutanáziu",
+                                          "odber krvi",
+                                          "sterilizáciu",
+                                          "očkovanie"
+                                      ],
+                          "answer":  2,
+                          "explain":  "За § 12 ods. 11 zákona č. 576/2004 Z. z. застереження совісті стосується зокрема стерилізації."
+                      },
+                      {
+                          "id":  "q407",
+                          "text":  "Ambulantná starostlivosť podľa zákona č. 576/2004 Z. z. o zdravotnej starostlivosti, službách súvisiacich s poskytovaním zdravotnej starostlivosti a o zmene a doplnení niektorých zákonov:",
+                          "options":  [
+                                          "sa poskytuje osobe, ktorej zdravotný stav nevyžaduje poskytovanie zdravotnej starostlivosti dlhšie ako 24 hodín",
+                                          "sa poskytuje osobe, ktorej zdravotný stav vyžaduje nepretržité poskytovanie zdravotnej starostlivosti dlhšie ako 24 hodín",
+                                          "sa neposkytuje v domácom prostredí",
+                                          "je preprava ľudského orgánu určeného na transplantáciu"
+                                      ],
+                          "answer":  0,
+                          "explain":  "Амбулаторну допомогу надають, коли стан не потребує безперервної допомоги довше ніж 24 години."
+                      },
+                      {
+                          "id":  "q408",
+                          "text":  "Zariadenia ústavnej zdravotnej starostlivosti podľa § 7 ods. 4 zákona č. 578/2004 Z. z. o poskytovateľoch zdravotnej starostlivosti, zdravotníckych pracovníkoch, stavovských organizáciách v zdravotníctve a o zmene a doplnení niektorých zákonov nie je:",
+                          "options":  [
+                                          "dom ošetrovateľskej starostlivosti",
+                                          "zariadenie biomedicínskeho výskumu",
+                                          "referenčné laboratórium",
+                                          "detenčný ústav"
+                                      ],
+                          "answer":  2,
+                          "explain":  "Референтна лабораторія не належить до закладів стаціонарної допомоги за § 7 ods. 4 zákona č. 578/2004 Z. z."
+                      },
+                      {
+                          "id":  "q409",
+                          "text":  "Úrad pre dohľad nad zdravotnou starostlivosťou v rámci výkonu dohľadu nad zdravotnou starostlivosťou vykonáva:",
+                          "options":  [
+                                          "dohľad podľa zákona č. 578/2004 Z. z. o poskytovateľoch zdravotnej starostlivosti, zdravotníckych pracovníkoch, stavovských organizáciách v zdravotníctve a o zmene a doplnení niektorých zákonov",
+                                          "dohľad na diaľku, ktorým sa rozumie získavanie informácií a dokumentov spravidla priamo u dohliadaného subjektu alebo od jeho zamestnancov a vyhodnocovanie takto získaných informácií a dokumentov",
+                                          "dohľad na mieste nad zdravotnými poisťovňami, platiteľmi poistného a poskytovateľmi zdravotnej starostlivosti",
+                                          "dohľad na diaľku výlučne nad zdravotnými poisťovňami a poskytovateľmi zdravotnej starostlivosti"
+                                      ],
+                          "answer":  2,
+                          "explain":  "Уряд для нагляду здійснює нагляд на місці над страховими, платниками внеску і надавачами допомоги."
+                      },
+                      {
+                          "id":  "q410",
+                          "text":  "V rámci zápisu do zdravotnej dokumentácie podľa § 21 zákona č. 576/2004 Z. z. o zdravotnej starostlivosti, službách súvisiacich s poskytovaním zdravotnej starostlivosti a o zmene a doplnení niektorých zákonov:",
+                          "options":  [
+                                          "sa oprava elektronického zdravotného záznamu vykonáva stornovaním pôvodného zdravotného záznamu, pričom je nevyhnutné pôvodný elektronický zdravotný záznam uložený v elektronickej zdravotnej knižke vymazať",
+                                          "sa nemôže s ohľadom na ochranu osobných údajov uvádzať meno pacienta",
+                                          "sa na základe rozhodnutia ošetrujúceho zdravotníckeho pracovníka môže vykonať aj vytvorením príslušného elektronického zdravotného záznamu",
+                                          "tento zápis obsahuje spôsob poučenia, obsah poučenia, odmietnutie poučenia, informovaný súhlas, odmietnutie informovaného súhlasu a odvolanie informovaného súhlasu"
+                                      ],
+                          "answer":  3,
+                          "explain":  "До запису в документації входять спосіб і зміст роз’яснення, відмова від нього, інформована згода, відмова від неї і її відкликання."
+                      },
+                      {
+                          "id":  "q411",
+                          "text":  "Ústava Slovenskej republiky v Čl. 40 stanovuje, že:",
+                          "options":  [
+                                          "každý má právo slobodne si zvoliť poskytovateľa zdravotnej starostlivosti",
+                                          "štát je povinný zabezpečiť každému občanovi zdravotnú starostlivosť bezplatne bez akýchkoľvek obmedzení",
+                                          "na základe zdravotného poistenia majú občania právo na bezplatnú zdravotnú starostlivosť a na zdravotnícke pomôcky za podmienok, ktoré ustanoví zákon",
+                                          "právo na ochranu zdravia možno obmedziť rozhodnutím poskytovateľa zdravotnej starostlivosti"
+                                      ],
+                          "answer":  2,
+                          "explain":  "Стаття 40 Конституції дає громадянам право на безоплатну медичну допомогу і медичні вироби на підставі медичного страхування, на умовах, які встановить закон."
+                      },
+                      {
+                          "id":  "q412",
+                          "text":  "Odborná spôsobilosť na výkon zdravotníckeho povolania podľa zákona č. 578/2004 Z. z. o poskytovateľoch zdravotnej starostlivosti, zdravotníckych pracovníkoch, stavovských organizáciách v zdravotníctve a o zmene a doplnení niektorých zákonov:",
+                          "options":  [
+                                          "sa na výkon odborných pracovných činností preukazuje čestným vyhlásením alebo predložením odpisu z registra zdravotníckych pracovníkov",
+                                          "môže byť len odbornosť na výkon odborných pracovných činností",
+                                          "v rámci výkonu špecializovaných pracovných činností môže byť získaná len v akreditovaných špecializačných študijných programoch",
+                                          "sa odbornou zdravotníckou praxou nemôže preukázať"
+                                      ],
+                          "answer":  2,
+                          "explain":  "Здатність до спеціалізованих робіт здобувають лише в акредитованих спеціалізаційних навчальних програмах."
+                      },
+                      {
+                          "id":  "q413",
+                          "text":  "Zdravotná poisťovňa:",
+                          "options":  [
+                                          "môže vykonávať nábor poistencov na základe mandátnych zmlúv alebo zmlúv o sprostredkovaní s fyzickými osobami alebo právnickými osobami za peňažnú odplatu alebo za nepeňažnú odmenu",
+                                          "nesmie za prijatie a potvrdenie prihlášky na verejné zdravotné poistenie alebo podanie späťvzatia prihlášky poskytnúť poistencovi peňažnú odplatu, nepeňažnú odmenu alebo inú výhodu finančnej povahy, hmotnej alebo nehmotnej povahy, na ktoré nemá poistenec nárok na základe verejného zdravotného poistenia",
+                                          "nemôže prijímať úvery alebo pôžičky",
+                                          "nemôže uzatvárať zmluvy o individuálnom zdravotnom poistení"
+                                      ],
+                          "answer":  1,
+                          "explain":  "Страхова не сміє давати застрахованому плату чи іншу вигоду за подання або відкликання заяви на громадське медичне страхування."
+                      },
+                      {
+                          "id":  "q414",
+                          "text":  "Na základe verejného zdravotného poistenia:",
+                          "options":  [
+                                          "sa plne alebo čiastočne uhrádzajú lieky a inovatívnu liečbu zaradené v zozname kategorizovaných liekov poskytované v rámci ústavnej starostlivosti, ktoré sú použité v súlade s indikačnými obmedzeniami a obmedzeniami úhrady zdravotnej poisťovne na jej predchádzajúci súhlas uvedenými v tomto zozname",
+                                          "sa plne alebo čiastočne uhrádzajú lieky poskytované v rámci ambulantnej zdravotnej starostlivosti alebo lekárenskej starostlivosti zaradené v zozname kategorizovaných liekov, pričom neplatí podmienka, že musia byť predpísané a použité v súlade s preskripčnými obmedzeniami, indikačnými obmedzeniami a obmedzeniami úhrady zdravotnej poisťovne na jej predchádzajúci súhlas uvedenými v tomto zozname",
+                                          "sa v rámci ambulantnej starostlivosti alebo lekárenskej starostlivosti plne uhrádzajú lieky pripravované v lekárni bez predpisu lekára určené na výdaj v lekárni, v ktorej boli pripravené, okrem individuálne pripravovaných liekov, na ktorých prípravu sa používajú hromadne vyrábané lieky neuhrádzané alebo čiastočne uhrádzané na základe verejného zdravotného poistenia; individuálne pripravované lieky, na ktorých prípravu sa používajú hromadne vyrábané lieky neuhrádzané alebo čiastočne uhrádzané na základe verejného zdravotného poistenia, sa uhrádzajú v takom rozsahu, v akom sú na základe verejného zdravotného poistenia uhrádzané zložky použité na ich prípravu",
+                                          "sa poistenec na úhrade liekov poskytovaných v rámci ústavnej starostlivosti podieľa v rozsahu maximálne 20% z referenčnej ceny lieku"
+                                      ],
+                          "answer":  0,
+                          "explain":  "З громадського страхування повністю або частково оплачують ліки й інноваційне лікування зі списку категоризованих ліків, якщо їх дають у стаціонарі згідно з обмеженнями показань і згодою страхової."
+                      },
+                      {
+                          "id":  "q415",
+                          "text":  "Doplnkové ordinačné hodiny musia byť určené tak, aby:",
+                          "options":  [
+                                          "ich rozsah za kalendárny týždeň nepresiahol 20 % schválených ordinačných hodín v kalendárnom týždni",
+                                          "počet osôb vyšetrených počas doplnkových ordinačných hodín v kalendárnom mesiaci nepresiahol 20 % z celkového počtu osôb vyšetrených v predchádzajúcom kalendárnom mesiaci",
+                                          "v pracovný deň začínali najskôr od 14. hodiny a trvali nepretržite až do konca pracovnej doby",
+                                          "v pracovný deň začínali najskôr od 13. hodiny a trvali nepretržite až do konca pracovnej doby, alebo začínali kedykoľvek, ak v tento deň nie sú určené ordinačné hodiny a nejde o poskytovateľa všeobecnej ambulantnej starostlivosti"
+                                      ],
+                          "answer":  3,
+                          "explain":  "За § 2a zákona č. 576/2004 Z. z. додаткові години починаються не раніше 13:00 і тривають до кінця робочого дня, або будь-коли, якщо того дня немає звичайних годин і це не надавач загальної амбулаторної допомоги. На аркуші було написано 14:00; у законі стоїть 13:00."
+                      },
+                      {
+                          "id":  "q416",
+                          "text":  "V zmysle § 11 zákona č. 580/2004 Z. z. o zdravotnom poistení a o zmene a doplnení zákona č. 95/2002 Z. z. o poisťovníctve a o zmene a doplnení niektorých zákonov nie je platiteľom zdravotného poistenia:",
+                          "options":  [
+                                          "platiteľ dividend",
+                                          "štát",
+                                          "poberateľ výsluhového dôchodku",
+                                          "samostatne zárobkovo činná osoba"
+                                      ],
+                          "answer":  2,
+                          "explain":  "Платниками є зокрема держава, платник дивідендів і самозайнята особа. Одержувач вислугової пенсії сам платником не є: за нього платить держава."
+                      },
+                      {
+                          "id":  "q417",
+                          "text":  "Pre spracúvanie, poskytovanie a sprístupňovanie údajov zo zdravotnej dokumentácie podľa § 18 zákona č. 576/2004 Z. z. o zdravotnej starostlivosti, službách súvisiacich s poskytovaním zdravotnej starostlivosti a o zmene a doplnení niektorých zákonov platí, že:",
+                          "options":  [
+                                          "povinnosť zachovávať mlčanlivosť o poskytnutých alebo sprístupnených údajoch zo zdravotnej dokumentácie a zabezpečiť ich ochranu tak, aby nedošlo k ich strate alebo zneužitiu podľa tohto zákona alebo osobitného predpisu sa vzťahuje len na zdravotníckeho pracovníka",
+                                          "osoba, o ktorej sa vedie zdravotná dokumentácia, nie je oprávnená zakázať poskytovanie a sprístupňovanie údajov zo svojej zdravotnej dokumentácie",
+                                          "súhlas dotknutej osoby na spracúvanie, poskytovanie a sprístupňovanie údajov zo zdravotnej dokumentácie sa za podmienok ustanovených týmto zákonom a osobitným predpisom nevyžaduje",
+                                          "poskytovateľ zdravotnej starostlivosti má povinnosť údaje zo zdravotnej dokumentácie spracúvať, poskytovať a sprístupňovať len v súlade s týmto zákonom"
+                                      ],
+                          "answer":  2,
+                          "explain":  "За § 18 ods. 2 zákona č. 576/2004 Z. z. згода особи на обробку і надання даних із медичної документації за умов, які встановлює закон, не потрібна."
                       }
                   ]
 };
